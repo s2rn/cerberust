@@ -1,10 +1,8 @@
 [package]
 name = "cerberus-cli"
 version = "0.1.8"
-authors = ["xx10n <xiao.bytedance@proton.me>"]
 edition = "2021"
 description = "Active Aggressive CLI Tools for Search Vulnerability"
-repository = "https://github.com/xx10n/CERBERUS-OPSCT"
 license = "MIT"
 
 [dependencies]

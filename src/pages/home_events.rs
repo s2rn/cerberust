@@ -11,7 +11,7 @@ use crossterm::{
 
 use crate::{elements::ui_oversize, route::{Page, Transition}};
 
-use super::{home::{draw_home_footer, draw_home_header, HOME_MENU}, settings_typing::SettingsMenu};
+use super::{home::{draw_home_footer, draw_home_header, draw_not_ready, HOME_MENU}, settings_typing::SettingsMenu};
 
 const VISIBLE_ROWS: usize = 13;
 
@@ -87,10 +87,10 @@ pub fn handle_home_events<W: Write>(stdout: &mut W) -> io::Result<Transition> {
                     disable_raw_mode()?;
                     execute!(stdout, DisableMouseCapture)?;
                     return Ok(match HOME_MENU[active_index] {
-                        "Web Scanner" => Transition::To(Page::Home),
-                        "Framework Scanner" => Transition::To(Page::Home),
+                        "Web Scanner" => Transition::To(Page::NotReady("Web Scanner")),
+                        "Framework Scanner" => Transition::To(Page::NotReady("Framework Scanner")),
                         "Geo IP" => Transition::To(Page::GeoIP),
-                        "Network Tools" => Transition::To(Page::Home),
+                        "Network Tools" => Transition::To(Page::NotReady("Network Tools")),
                         _ => Transition::To(Page::Home),
                     });
                 }
@@ -120,6 +120,33 @@ pub fn handle_home_events<W: Write>(stdout: &mut W) -> io::Result<Transition> {
                     } else if start_index + VISIBLE_ROWS < HOME_MENU.len() {
                         start_index += 1;
                     }
+                }
+                _ => {}
+            },
+            _ => {}
+        }
+    }
+}
+
+pub fn handle_not_ready_events<W: Write>(stdout: &mut W, feature: &'static str) -> io::Result<Transition> {
+    enable_raw_mode()?;
+    execute!(stdout, EnableMouseCapture)?;
+
+    loop {
+        execute!(stdout, Clear(ClearType::All))?;
+        draw_not_ready(stdout, feature)?;
+
+        match event::read()? {
+            Event::Key(key) => match key.code {
+                KeyCode::Char('q') => {
+                    disable_raw_mode()?;
+                    execute!(stdout, DisableMouseCapture)?;
+                    return Ok(Transition::Quit);
+                }
+                KeyCode::Char('h') => {
+                    disable_raw_mode()?;
+                    execute!(stdout, DisableMouseCapture)?;
+                    return Ok(Transition::To(Page::Home));
                 }
                 _ => {}
             },

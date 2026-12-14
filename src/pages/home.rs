@@ -2,12 +2,6 @@ use std::io::{self, Write};
 
 use crossterm::{cursor, execute, style};
 
-pub fn draw_home<W: Write>(stdout: &mut W) -> io::Result<()> {
-    draw_home_header(stdout)?;
-    draw_home_footer(stdout)?;
-    Ok(())
-}
-
 pub fn draw_home_header<W: Write>(stdout: &mut W) -> io::Result<()> {
     execute!(
         stdout,
@@ -38,3 +32,18 @@ pub const HOME_MENU : [&str; 4] = [
     "Geo IP",
     "Network Tools"
 ];
+
+pub fn draw_not_ready<W: Write>(stdout: &mut W, feature: &str) -> io::Result<()> {
+    draw_home_header(stdout)?;
+    execute!(
+        stdout,
+        cursor::MoveTo(0, 20),
+        style::SetAttribute(style::Attribute::Bold),
+        crossterm::style::Print(format!("    {} is not available yet in this build.", feature)),
+        style::SetAttribute(style::Attribute::Reset),
+        cursor::MoveTo(0, 40), crossterm::style::Print("#------------------------------------------------------------------------------#"),
+        cursor::MoveTo(0, 41), crossterm::style::Print("#    [q] Quit [h] Home                                                          #"),
+        cursor::MoveTo(0, 42), crossterm::style::Print("#------------------------------------------------------------------------------#"),
+        style::SetAttribute(style::Attribute::Reset),
+    )
+}

@@ -2,10 +2,7 @@ use std::io::{self, Write};
 
 use crossterm::{cursor, execute, style};
 
-use crate::pages::{home::draw_home_header, settings_typing::SettingsMenu};
-use image::{DynamicImage, Pixel, Rgba, RgbaImage};
-use viuer::{print_from_file, Config};
-
+use crate::pages::home::draw_home_header;
 
 pub fn draw_geoip<W: Write>(stdout: &mut W) -> io::Result<()> {
     draw_home_header(stdout)?;
@@ -17,8 +14,8 @@ pub fn draw_geoip<W: Write>(stdout: &mut W) -> io::Result<()> {
 pub fn draw_geoip_header<W: Write>(stdout: &mut W) -> io::Result<()> {
     execute!(
         stdout,
-        cursor::MoveTo(0, 08), crossterm::style::Print("# [home/geoip] GEO IP Tracker                                                            #"),
-        cursor::MoveTo(0, 09), crossterm::style::Print("#------------------------------------------------------------------------------#"),
+        cursor::MoveTo(0, 8), crossterm::style::Print("# [home/geoip] GEO IP Tracker                                                            #"),
+        cursor::MoveTo(0, 9), crossterm::style::Print("#------------------------------------------------------------------------------#"),
         style::SetAttribute(style::Attribute::Reset),
     )
 }
@@ -31,8 +28,4 @@ pub fn draw_geoip_footer<W: Write>(stdout: &mut W) -> io::Result<()> {
         cursor::MoveTo(0, 42), crossterm::style::Print("#------------------------------------------------------------------------------#"),
         style::SetAttribute(style::Attribute::Reset),
     )
-}
-
-pub fn draw_maps_display<W: Write>(stdout: &mut W)-> io::Result<()>{
-    execute!(stdout)
 }

@@ -1,6 +1,10 @@
 <p align="center">
-<img style="height:100%; width: 512px;" src="https://github.com/xx10n/CERBERUS-OPSCT/blob/main/src/logo.jpg"/></br>
+<img style="height:100%; width: 512px;" src="src/logo.jpg"/></br>
 <span style="font-size:32px;">C E R B E R U S</span>
+</p>
+
+<p align="center">
+<img src="assets/screenshot.png" alt="cerberus-cli terminal screenshot" width="720"/>
 </p>
 
 <p align="center">
@@ -10,6 +14,23 @@ PERFORMED & TESTED IN <a href="https://itsecsummit.events/" target="_blank">ITSE
 <p align="center">
 자카르타에서 개최된 2025년 정보 보안 서밋 행사에서 수행 및 테스트 완료
 </p>
+
+---
+
+## Quick start
+
+```bash
+# install from crates.io
+cargo install cerberus-cli
+
+# or run the container image
+docker run --rm -it ghcr.io/s2rn/cerberus-cli:v0.1.10
+
+# or build from source
+git clone https://github.com/s2rn/rust-cerberus-cli.git
+cd rust-cerberus-cli
+cargo run --release
+```
 
 ---
 

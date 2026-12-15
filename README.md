@@ -6,10 +6,10 @@
 <p align="center"><sub>Terminal toolkit for web, framework, and network reconnaissance — written in Rust.</sub></p>
 
 <p align="center">
-  <a href="https://crates.io/crates/cerberus-cli">crates.io</a> ·
-  <a href="https://github.com/s2rn/rust-cerberus-cli/pkgs/container/cerberus-cli">Docker image</a> ·
-  <a href=".github/SECURITY.md">Security policy</a> ·
-  <a href="LICENSE">License</a>
+  <a href="https://crates.io/crates/cerberus-cli"><img src="https://img.shields.io/crates/v/cerberus-cli.svg" alt="Crates.io"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/crates/l/cerberus-cli.svg" alt="License"></a>
+  <a href="https://github.com/s2rn/rust-cerberus-cli/pkgs/container/cerberus-cli"><img src="https://img.shields.io/badge/ghcr.io-cerberus--cli-2496ED?logo=docker&logoColor=white" alt="Docker image"></a>
+  <a href="https://github.com/s2rn/rust-cerberus-cli/actions/workflows/rust.yml"><img src="https://github.com/s2rn/rust-cerberus-cli/actions/workflows/rust.yml/badge.svg" alt="Rust CI"></a>
 </p>
 
 <p align="center">
@@ -23,9 +23,9 @@
 
 ---
 
-cerberus-cli is a full-screen terminal application built on [crossterm](https://docs.rs/crossterm): a home menu routes into a dedicated screen per toolset instead of a flag-per-feature CLI, so the whole thing stays usable with just arrow keys, `Enter`, and a couple of letter shortcuts. It's a single static-ish executable with no bundled runtime beyond glibc — `ldd` on the release binary shows only `libc`, `libgcc_s`, and the loader — which is why both the crates.io install and the Docker image stay well under a megabyte.
+cerberus-cli is a full-screen terminal application built on [crossterm](https://docs.rs/crossterm) — arrow keys and `Enter` move between screens instead of flags per feature. The release binary links against glibc only and stays under a megabyte.
 
-## Quick start
+## QUICK START
 
 ```bash
 # install from crates.io
@@ -40,81 +40,61 @@ cd rust-cerberus-cli
 cargo run --release --locked
 ```
 
-Once it's running: arrow keys or your mouse move the selection, `Enter` opens the highlighted screen, `h` jumps back to the home menu from anywhere, `s` opens settings, and `q` quits.
+Arrow keys or mouse to move, `Enter` to open a screen, `h` back to home, `s` for settings, `q` to quit.
 
-## Capabilities
+## CAPABILITIES
 
-### 지원 플랫폼 — supported platforms
+### 지원 플랫폼
 
-| Platform | Status |
-|---|:---:|
-| 리눅스 (Linux) | ✅ |
-| 맥OS (macOS) | ✅ |
-| 윈도우 (Windows) | ⬜ |
+- [x] 리눅스
+- [x] 맥OS
+- [ ] 윈도우
 
-### 웹 애플리케이션 스캐너 — web application scanner
+### 웹 애플리케이션 스캐너
 
-| 기능 | Status |
-|---|:---:|
-| 실제 사용자와 유사한 동작 구현 | ✅ |
-| 페이지 주소 매핑 및 추적 | ✅ |
-| 외부 종속 주소 매핑 | ✅ |
-| 웹 애플리케이션 소스 매핑 | ✅ |
-| 웹 API 탐색 | ✅ |
-| 기술 스택 탐지 | ✅ |
-| 웹 관리자 페이지 후보 탐색 | ✅ |
-| 마인드맵 결과 출력 | ✅ |
-| JSON 결과 출력 | ✅ |
-| NMAP 네트워크 탐색 | ✅ |
-| LRVL 탐색기 | ✅ |
-| RCT 스캐너 | ✅ |
-| JSP 스캐너 | ✅ |
-| ASP 스캐너 | ✅ |
+- [x] 실제 사용자와 유사한 동작 구현
+- [x] 페이지 주소 매핑 및 추적
+- [x] 외부 종속 주소 매핑
+- [x] 웹 애플리케이션 소스 매핑
+- [x] 웹 API 탐색
+- [x] 기술 스택 탐지
+- [x] 웹 관리자 페이지 후보 탐색
+- [x] 마인드맵 결과 출력
+- [x] JSON 결과 출력
+- [x] NMAP 네트워크 탐색
+- [x] LRVL 탐색기
+- [x] RCT 스캐너
+- [x] JSP 스캐너
+- [x] ASP 스캐너
 
-### 로컬 네트워크 스캐너 — local network scanner
+### 로컬 네트워크 스캐너
 
-| 기능 | Status |
-|---|:---:|
-| ARP 스푸핑 | ✅ |
-| 로컬 장치 대량 탐색 | ⬜ |
+- [x] ARP 스푸핑
+- [ ] 로컬 장치 대량 탐색
 
-## How it works
+## HOW IT WORKS
 
-The TUI is a small state machine rather than one monolithic draw loop — every screen draws itself and hands back a `Transition`, and `route.rs` just matches on it:
+Each screen draws itself and hands back a `Transition` to [`route.rs`](src/route.rs), which decides what runs next. Adding a screen means adding a `Page` variant and one match arm — see [`src/pages/geoip/`](src/pages/geoip) for the pattern every screen follows.
 
-| Module | Role |
-|---|---|
-| [`src/route.rs`](src/route.rs) | The `Page` enum and `Transition` type every screen returns; `run_app` matches on the current page and calls its handler. |
-| [`src/pages/home.rs`](src/pages/home.rs), [`home_events.rs`](src/pages/home_events.rs) | The landing menu, its key/mouse handling, and the placeholder screen shown for tools that aren't wired up yet. |
-| [`src/pages/settings.rs`](src/pages/settings.rs) and friends | The settings screen, its submenu type, and its own event loop. |
-| [`src/pages/geoip/`](src/pages/geoip) | The Geo IP screen, split into drawing (`page.rs`) and event handling (`mod.rs`). |
-| [`src/elements/ui_oversize.rs`](src/elements/ui_oversize.rs) | Pins the terminal to an 80×43 window before a screen draws. |
-
-Adding a new screen means adding a `Page` variant, a handler that returns a `Transition`, and one more arm in the `match` inside `route.rs` — the pattern every existing screen already follows.
-
-## Building from source
+## BUILDING FROM SOURCE
 
 ```bash
 git clone https://github.com/s2rn/rust-cerberus-cli.git
 cd rust-cerberus-cli
-
-cargo build --release --locked   # binary lands at target/release/cerberus-cli
+cargo build --release --locked
 cargo test --locked
 ```
-
-[`Dockerfile`](Dockerfile) builds the same binary in two stages: a `rust:latest` stage compiles it, and only the resulting executable is copied into a `debian:bookworm-slim` runtime image, so the shipped container carries no compiler or source tree.
 
 ```bash
 docker build -t cerberus-cli .
 docker run --rm -it cerberus-cli
 ```
 
-## Contributing & security
+## CONTRIBUTING & SECURITY
 
-Found a bug or want to add a screen? [CONTRIBUTING.md](.github/CONTRIBUTING.md) covers the fork/branch/PR flow and the code conventions this repo follows.
+Bug or a new screen: [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+Found a vulnerability: [SECURITY.md](.github/SECURITY.md) — please don't open a public issue for it.
 
-Found a vulnerability? Please don't open a public issue for it — [SECURITY.md](.github/SECURITY.md) explains how to report it privately through GitHub.
-
-## License
+## LICENSE
 
 [MIT](LICENSE).

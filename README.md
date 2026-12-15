@@ -2,14 +2,14 @@
   <img src="src/logo.jpg" width="140" alt="cerberus-cli logo">
 </p>
 
-<h1 align="center">CERBERUS</h1>
-<p align="center"><sub>Terminal toolkit for web, framework, and network reconnaissance — written in Rust.</sub></p>
+<h2 align="center">CERBERUS-CLI</h2>
+<p align="center"><sub>TERMINAL TOOLKIT FOR WEB, FRAMEWORK, AND NETWORK RECONNAISSANCE — WRITTEN IN RUST</sub></p>
 
 <p align="center">
-  <a href="https://crates.io/crates/cerberus-cli"><img src="https://img.shields.io/crates/v/cerberus-cli.svg" alt="Crates.io"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/crates/l/cerberus-cli.svg" alt="License"></a>
-  <a href="https://github.com/s2rn/rust-cerberus-cli/pkgs/container/cerberus-cli"><img src="https://img.shields.io/badge/ghcr.io-cerberus--cli-2496ED?logo=docker&logoColor=white" alt="Docker image"></a>
-  <a href="https://github.com/s2rn/rust-cerberus-cli/actions/workflows/rust.yml"><img src="https://github.com/s2rn/rust-cerberus-cli/actions/workflows/rust.yml/badge.svg" alt="Rust CI"></a>
+  <a href="https://crates.io/crates/cerberus-cli"><img src="https://img.shields.io/crates/v/cerberus-cli.svg?style=flat-square" alt="Crates.io"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/crates/l/cerberus-cli.svg?style=flat-square" alt="License"></a>
+  <a href="https://github.com/s2rn/rust-cerberus-cli/pkgs/container/cerberus-cli"><img src="https://img.shields.io/badge/ghcr.io-cerberus--cli-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker image"></a>
+  <a href="https://github.com/s2rn/rust-cerberus-cli/actions/workflows/rust.yml"><img src="https://img.shields.io/github/actions/workflow/status/s2rn/rust-cerberus-cli/rust.yml.svg?style=flat-square&label=build" alt="Build status"></a>
 </p>
 
 <p align="center">
@@ -17,13 +17,13 @@
 </p>
 
 <p align="center">
-  <b>Performed &amp; tested at <a href="https://itsecsummit.events/">ITSEC</a> 2025, Jakarta</b><br>
+  <sub><b>PERFORMED &amp; TESTED AT <a href="https://itsecsummit.events/">ITSEC</a> 2025, JAKARTA</b></sub><br>
   <sub>자카르타에서 개최된 2025년 정보 보안 서밋 행사에서 수행 및 테스트 완료</sub>
 </p>
 
 ---
 
-cerberus-cli is a full-screen terminal application built on [crossterm](https://docs.rs/crossterm) — arrow keys and `Enter` move between screens instead of flags per feature. The release binary links against glibc only and stays under a megabyte.
+CERBERUS-CLI is a full-screen terminal application built on [crossterm](https://docs.rs/crossterm) — arrow keys and `Enter` move between screens instead of flags per feature. The release binary links against glibc only and stays under a megabyte.
 
 ## QUICK START
 
@@ -90,11 +90,4 @@ docker build -t cerberus-cli .
 docker run --rm -it cerberus-cli
 ```
 
-## CONTRIBUTING & SECURITY
-
-Bug or a new screen: [CONTRIBUTING.md](.github/CONTRIBUTING.md).
-Found a vulnerability: [SECURITY.md](.github/SECURITY.md) — please don't open a public issue for it.
-
-## LICENSE
-
-[MIT](LICENSE).
+---

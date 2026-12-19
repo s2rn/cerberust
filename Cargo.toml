@@ -1,13 +1,17 @@
 [package]
 name = "cerberus-cli"
-version = "0.1.10"
+version = "0.1.11"
 edition = "2021"
 description = "Active Aggressive CLI Tools for Search Vulnerability"
-repository = "https://github.com/s2rn/rust-cerberus-cli"
+repository = "https://github.com/s2rn/cerberust"
 readme = "README.md"
 license = "MIT"
 keywords = ["cli", "security", "terminal", "tui"]
 categories = ["command-line-utilities"]
+
+[[bin]]
+name = "cerberust"
+path = "src/main.rs"
 
 [dependencies]
 crossterm = { version = "0.28.1", features = ["event-stream"] }

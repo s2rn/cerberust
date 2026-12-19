@@ -1,15 +1,15 @@
 # SECURITY POLICY / 보안 정책
 
 <p align="center">
-  <sub>HOW VULNERABILITIES IN CERBERUS-CLI ARE REPORTED AND HANDLED</sub><br>
-  <sub>CERBERUS-CLI의 취약점이 제보되고 처리되는 방식</sub>
+  <sub>HOW VULNERABILITIES IN CERBERUST ARE REPORTED AND HANDLED</sub><br>
+  <sub>CERBERUST의 취약점이 제보되고 처리되는 방식</sub>
 </p>
 
 ---
 
-CERBERUS-CLI는 터미널에서 직접 실행되며 네트워크 입력값(IP 주소, 호스트 이름 등)을 다루는 도구이기 때문에, 보안 문제를 일반적인 버그보다 더 신중하게 다룹니다. 취약점이 패치되기 전에 악용되는 것을 막기 위해, 발견한 문제는 공개 이슈·토론·풀 리퀘스트에 올리지 말고 아래 절차에 따라 비공개로 제보해 주세요.
+CERBERUST는 터미널에서 직접 실행되며 네트워크 입력값(IP 주소, 호스트 이름 등)을 다루는 도구이기 때문에, 보안 문제를 일반적인 버그보다 더 신중하게 다룹니다. 취약점이 패치되기 전에 악용되는 것을 막기 위해, 발견한 문제는 공개 이슈·토론·풀 리퀘스트에 올리지 말고 아래 절차에 따라 비공개로 제보해 주세요.
 
-Because CERBERUS-CLI runs directly in the terminal and handles network-facing input (IP addresses, hostnames, and the like), security issues are treated with more care than an ordinary bug. To keep a vulnerability from being exploited before it can be fixed, please do not describe it in a public issue, discussion, or pull request — report it privately through the process below instead.
+Because CERBERUST runs directly in the terminal and handles network-facing input (IP addresses, hostnames, and the like), security issues are treated with more care than an ordinary bug. To keep a vulnerability from being exploited before it can be fixed, please do not describe it in a public issue, discussion, or pull request — report it privately through the process below instead.
 
 ### 지원 버전 / Supported versions
 

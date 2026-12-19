@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="src/logo.jpg" width="140" alt="CERBERUS-CLI logo">
+  <img src="src/logo.jpg" width="140" alt="CERBERUST logo">
 </p>
 
-<h2 align="center">CERBERUS-CLI</h2>
+<h2 align="center">CERBERUST</h2>
 <p align="center">
   <sub>TERMINAL TOOLKIT FOR WEB, FRAMEWORK, AND NETWORK RECONNAISSANCE — WRITTEN IN RUST</sub><br>
   <sub>웹, 프레임워크, 네트워크 정찰을 위한 터미널 툴킷 — Rust로 작성</sub>
@@ -15,19 +15,19 @@
 <p align="center">
   <a href="https://crates.io/crates/cerberus-cli"><img src="https://img.shields.io/crates/v/cerberus-cli.svg?style=flat-square" alt="Crates.io"></a>
   <a href="LICENSE"><img src="https://img.shields.io/crates/l/cerberus-cli.svg?style=flat-square" alt="License"></a>
-  <a href="https://github.com/s2rn/rust-cerberus-cli/pkgs/container/cerberus-cli"><img src="https://img.shields.io/badge/ghcr.io-cerberus--cli-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker image"></a>
-  <a href="https://github.com/s2rn/rust-cerberus-cli/actions/workflows/rust.yml"><img src="https://img.shields.io/github/actions/workflow/status/s2rn/rust-cerberus-cli/rust.yml.svg?style=flat-square&label=build" alt="Build status"></a>
+  <a href="https://github.com/s2rn/cerberust/pkgs/container/cerberus-cli"><img src="https://img.shields.io/badge/ghcr.io-cerberus--cli-2496ED.svg?style=flat-square&logo=docker&logoColor=white" alt="Docker image"></a>
+  <a href="https://github.com/s2rn/cerberust/actions/workflows/rust.yml"><img src="https://img.shields.io/github/actions/workflow/status/s2rn/cerberust/rust.yml.svg?style=flat-square&label=build" alt="Build status"></a>
 </p>
 
 ---
 
-<img align="right" src="assets/screenshot.png" width="360" alt="CERBERUS-CLI terminal screenshot" title="FIGURE 1 — THE HOME MENU">
+<img align="right" src="assets/screenshot.png" width="360" alt="CERBERUST terminal screenshot" title="FIGURE 1 — THE HOME MENU">
 
 <sub>그림 1 — 80×43 터미널 창에 표시된 홈 메뉴입니다. 청록색 항목이 현재 선택된 화면입니다.<br>FIGURE 1 — THE HOME MENU, RENDERED INSIDE AN 80×43 TERMINAL WINDOW. THE CYAN ENTRY IS THE CURRENTLY SELECTED SCREEN.</sub>
 
-대부분의 커맨드라인 보안 도구는 하위 명령어를 평평하게 나열하고 기능마다 플래그를 하나씩 두는 방식으로 구성되어 있어서, 릴리스가 거듭될수록 길어지는 `--help` 페이지로만 기능을 확인할 수 있습니다. CERBERUS-CLI는 다른 접근 방식을 택했습니다. [crossterm](https://docs.rs/crossterm) 터미널 제어 크레이트 위에 구축된 전체 화면 터미널 애플리케이션으로, 모든 기능이 외워 둔 인자가 아니라 홈 메뉴를 통해 진입하는 전용 화면 뒤에 놓여 있습니다. 사용자가 프로그램을 열면 짧은 ASCII 배너와 사용 가능한 도구 목록이 나타나고, 방향키, 마우스, 또는 몇 가지 한 글자 단축키로 화면을 이동합니다. 오래된 BIOS 설정 유틸리티나 터미널 기반 시스템 모니터를 조작하는 것과 매우 비슷한 방식입니다.
+대부분의 커맨드라인 보안 도구는 하위 명령어를 평평하게 나열하고 기능마다 플래그를 하나씩 두는 방식으로 구성되어 있어서, 릴리스가 거듭될수록 길어지는 `--help` 페이지로만 기능을 확인할 수 있습니다. CERBERUST는 다른 접근 방식을 택했습니다. [crossterm](https://docs.rs/crossterm) 터미널 제어 크레이트 위에 구축된 전체 화면 터미널 애플리케이션으로, 모든 기능이 외워 둔 인자가 아니라 홈 메뉴를 통해 진입하는 전용 화면 뒤에 놓여 있습니다. 사용자가 프로그램을 열면 짧은 ASCII 배너와 사용 가능한 도구 목록이 나타나고, 방향키, 마우스, 또는 몇 가지 한 글자 단축키로 화면을 이동합니다. 오래된 BIOS 설정 유틸리티나 터미널 기반 시스템 모니터를 조작하는 것과 매우 비슷한 방식입니다.
 
-Most command-line security tooling is organized as a flat list of subcommands, one flag per capability, discoverable only through a `--help` page that grows longer with every release. CERBERUS-CLI takes a different approach: it presents itself as a full-screen terminal application, built on top of the [crossterm](https://docs.rs/crossterm) terminal-manipulation crate, in which every capability lives behind a dedicated screen reached through a home menu rather than through a remembered argument. The operator opens the program, is greeted by a short ASCII banner and a list of available tools, and moves through the interface with the arrow keys, the mouse, or a small set of single-letter shortcuts, in much the same way one would navigate an old BIOS setup utility or a terminal-based system monitor.
+Most command-line security tooling is organized as a flat list of subcommands, one flag per capability, discoverable only through a `--help` page that grows longer with every release. CERBERUST takes a different approach: it presents itself as a full-screen terminal application, built on top of the [crossterm](https://docs.rs/crossterm) terminal-manipulation crate, in which every capability lives behind a dedicated screen reached through a home menu rather than through a remembered argument. The operator opens the program, is greeted by a short ASCII banner and a list of available tools, and moves through the interface with the arrow keys, the mouse, or a small set of single-letter shortcuts, in much the same way one would navigate an old BIOS setup utility or a terminal-based system monitor.
 
 이러한 상호작용 방식은 일반적인 인자 파싱 CLI 대신 두 가지 이유로 의도적으로 선택되었습니다. 첫째, 메뉴 기반 인터페이스는 사용 가능한 도구 목록이 스스로 문서 역할을 하도록 만듭니다. 프로그램이 현재 할 수 있는 모든 일이 사용자 앞의 화면에 이미 나열되어 있으므로 외워 둘 것이 없습니다. 둘째, 내부 구조가 협의가 아니라 추가를 통해 확장될 수 있습니다. 새 기능은 자체 그리기 및 이벤트 처리 로직을 가진 새 화면으로 도입되며, 프로젝트의 다른 모든 기능이 공유하는 끝없이 늘어나는 플래그 네임스페이스와 조율할 필요가 없습니다.
 
@@ -41,23 +41,23 @@ The project was exercised in this form at the ITSEC 2025 summit held in Jakarta,
 
 ## 빠른 시작 / QUICK START
 
-CERBERUS-CLI를 설치하는 방법은 동등한 세 가지가 있으며, 어느 쪽을 고를지는 대부분 바이너리가 최종적으로 어디에 놓여야 하는지에 달려 있습니다. 이미 Rust 툴체인이 있는 워크스테이션에서는 crates.io를 통한 설치가 기본 선택으로 적합하고, 컴파일러를 아예 두지 않아야 하는 머신에서는 컨테이너 이미지를 가져오는 편이 낫습니다. 실행하기 전에 코드를 읽고, 수정하고, 감사하려는 경우에는 소스에서 직접 빌드하는 것이 유일한 방법입니다.
+CERBERUST를 설치하는 방법은 동등한 세 가지가 있으며, 어느 쪽을 고를지는 대부분 바이너리가 최종적으로 어디에 놓여야 하는지에 달려 있습니다. 이미 Rust 툴체인이 있는 워크스테이션에서는 crates.io를 통한 설치가 기본 선택으로 적합하고, 컴파일러를 아예 두지 않아야 하는 머신에서는 컨테이너 이미지를 가져오는 편이 낫습니다. 실행하기 전에 코드를 읽고, 수정하고, 감사하려는 경우에는 소스에서 직접 빌드하는 것이 유일한 방법입니다.
 
-There are three equivalent ways to obtain a working copy of CERBERUS-CLI, and the choice between them is mostly a matter of where the binary needs to end up. Installing through crates.io is the right default for a workstation that already has a Rust toolchain; pulling the container image is preferable on a machine that should not carry a compiler at all; building from source is the only option if the intent is to read, modify, or audit the code before running it.
+There are three equivalent ways to obtain a working copy of CERBERUST, and the choice between them is mostly a matter of where the binary needs to end up. Installing through crates.io is the right default for a workstation that already has a Rust toolchain; pulling the container image is preferable on a machine that should not carry a compiler at all; building from source is the only option if the intent is to read, modify, or audit the code before running it.
 
 ```bash
-# crates.io에서 설치 — 로컬에서 컴파일하며 Rust 툴체인이 필요합니다
-# Install from crates.io — compiles locally, requires a Rust toolchain
+# crates.io에서 설치 — 패키지 이름은 cerberus-cli로 남아 있지만, 설치되는 실행 파일 이름은 cerberust입니다
+# Install from crates.io — the package is still published as cerberus-cli, but the installed binary is named cerberust
 cargo install cerberus-cli
 
 # 또는 게시된 컨테이너 이미지를 실행 — 툴체인이 필요 없습니다
 # Or run the published container image — no toolchain required
-docker run --rm -it ghcr.io/s2rn/cerberus-cli:v0.1.10
+docker run --rm -it ghcr.io/s2rn/cerberus-cli:v0.1.11
 
 # 또는 소스에서 빌드 — 코드를 읽거나, 감사하거나, 수정할 때 사용합니다
 # Or build from source — for reading, auditing, or modifying the code
-git clone https://github.com/s2rn/rust-cerberus-cli.git
-cd rust-cerberus-cli
+git clone https://github.com/s2rn/cerberust.git
+cd cerberust
 cargo run --release --locked
 ```
 
@@ -112,8 +112,8 @@ Extending the toolkit therefore follows a fixed, mechanical pattern: a new `Page
 ## 소스에서 빌드하기 / BUILDING FROM SOURCE
 
 ```bash
-git clone https://github.com/s2rn/rust-cerberus-cli.git
-cd rust-cerberus-cli
+git clone https://github.com/s2rn/cerberust.git
+cd cerberust
 cargo build --release --locked
 cargo test --locked
 ```
@@ -123,8 +123,8 @@ cargo test --locked
 The committed `Cargo.lock` pins every dependency to the exact version the project was last verified against, so `--locked` is what makes a local build and the one produced in CI reproducible from the same inputs. The [`Dockerfile`](Dockerfile) applies the same idea to the container image: a first stage based on `rust:latest` compiles the binary with that same locked dependency set, and only the resulting executable — not the compiler, not the source tree, not the build cache — is copied into a second, much smaller `debian:bookworm-slim` stage that is what actually ships.
 
 ```bash
-docker build -t cerberus-cli .
-docker run --rm -it cerberus-cli
+docker build -t cerberust .
+docker run --rm -it cerberust
 ```
 
 ---

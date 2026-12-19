@@ -7,6 +7,6 @@ FROM debian:bookworm-slim
 
 RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
 
-COPY --from=builder /usr/src/app/target/release/cerberus-cli /usr/local/bin/cerberus-cli
+COPY --from=builder /usr/src/app/target/release/cerberust /usr/local/bin/cerberust
 
-ENTRYPOINT ["cerberus-cli"]
+ENTRYPOINT ["cerberust"]

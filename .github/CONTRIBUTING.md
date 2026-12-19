@@ -1,15 +1,15 @@
 # CONTRIBUTING GUIDE / 기여 가이드
 
 <p align="center">
-  <sub>HOW TO PROPOSE, BUILD, AND SUBMIT A CHANGE TO CERBERUS-CLI</sub><br>
-  <sub>CERBERUS-CLI에 변경 사항을 제안, 빌드, 제출하는 방법</sub>
+  <sub>HOW TO PROPOSE, BUILD, AND SUBMIT A CHANGE TO CERBERUST</sub><br>
+  <sub>CERBERUST에 변경 사항을 제안, 빌드, 제출하는 방법</sub>
 </p>
 
 ---
 
-CERBERUS-CLI는 작은 프로젝트이지만, 화면이 하나씩 늘어날 때마다 코드의 구조가 그대로 유지되어야 나중에 다른 사람이 읽어도 이해할 수 있습니다. 이 문서는 포크부터 풀 리퀘스트 제출까지의 절차와, 그 과정에서 지켜야 할 규칙을 정리한 것입니다. 규칙 하나하나는 그 자체가 목적이 아니라, 몇 달 뒤에 다시 이 코드를 열어볼 사람(그게 유지관리자 자신일 수도 있습니다)이 맥락을 다시 추측하지 않도록 돕기 위한 장치입니다.
+CERBERUST는 작은 프로젝트이지만, 화면이 하나씩 늘어날 때마다 코드의 구조가 그대로 유지되어야 나중에 다른 사람이 읽어도 이해할 수 있습니다. 이 문서는 포크부터 풀 리퀘스트 제출까지의 절차와, 그 과정에서 지켜야 할 규칙을 정리한 것입니다. 규칙 하나하나는 그 자체가 목적이 아니라, 몇 달 뒤에 다시 이 코드를 열어볼 사람(그게 유지관리자 자신일 수도 있습니다)이 맥락을 다시 추측하지 않도록 돕기 위한 장치입니다.
 
-CERBERUS-CLI is a small project, but every additional screen only stays maintainable if the structure around it stays consistent — otherwise, the next person to open the code (which may well be the maintainer, six months from now) has to re-derive the reasoning behind it from scratch. This document covers the path from fork to merged pull request, and the conventions that keep that path predictable. None of the rules below exist for their own sake; each one is there to save the next reader a guess.
+CERBERUST is a small project, but every additional screen only stays maintainable if the structure around it stays consistent — otherwise, the next person to open the code (which may well be the maintainer, six months from now) has to re-derive the reasoning behind it from scratch. This document covers the path from fork to merged pull request, and the conventions that keep that path predictable. None of the rules below exist for their own sake; each one is there to save the next reader a guess.
 
 ### 시작하기 / Getting started
 
@@ -22,8 +22,8 @@ CERBERUS-CLI is a small project, but every additional screen only stays maintain
    Clone your fork and create a feature branch for the change. Branching matters for a simple reason: `main` is expected to stay buildable at all times, so that anyone else can start work from whatever is currently there.
 
    ```bash
-   git clone https://github.com/<your-username>/rust-cerberus-cli.git
-   cd rust-cerberus-cli
+   git clone https://github.com/<your-username>/cerberust.git
+   cd cerberust
    git checkout -b feature/my-change
    ```
 
@@ -47,9 +47,9 @@ CERBERUS-CLI is a small project, but every additional screen only stays maintain
    git push origin feature/my-change
    ```
 
-5. 원본 저장소(`s2rn/rust-cerberus-cli`)의 `main` 브랜치를 대상으로 풀 리퀘스트를 열고, 무엇을 왜 바꿨는지 간단히 설명합니다. 재현 가능한 버그라면 재현 절차를, 새 화면이라면 어떤 상황에서 쓰이는지를 적어 주시면 검토가 훨씬 빨라집니다.
+5. 원본 저장소(`s2rn/cerberust`)의 `main` 브랜치를 대상으로 풀 리퀘스트를 열고, 무엇을 왜 바꿨는지 간단히 설명합니다. 재현 가능한 버그라면 재현 절차를, 새 화면이라면 어떤 상황에서 쓰이는지를 적어 주시면 검토가 훨씬 빨라집니다.
 
-   Open a pull request against `main` on `s2rn/rust-cerberus-cli`, and describe what changed and why. A short reproduction case for a bug fix, or a one-line description of when a new screen would be used, makes review considerably faster.
+   Open a pull request against `main` on `s2rn/cerberust`, and describe what changed and why. A short reproduction case for a bug fix, or a one-line description of when a new screen would be used, makes review considerably faster.
 
 ### 기여할 수 있는 영역 / Areas open for contribution
 

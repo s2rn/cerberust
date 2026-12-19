@@ -52,7 +52,7 @@ cargo install cerberus-cli
 
 # 또는 게시된 컨테이너 이미지를 실행 — 툴체인이 필요 없습니다
 # Or run the published container image — no toolchain required
-docker run --rm -it ghcr.io/s2rn/cerberus-cli:v0.1.11
+docker run --rm -it ghcr.io/s2rn/cerberus-cli:v0.1.12
 
 # 또는 소스에서 빌드 — 코드를 읽거나, 감사하거나, 수정할 때 사용합니다
 # Or build from source — for reading, auditing, or modifying the code

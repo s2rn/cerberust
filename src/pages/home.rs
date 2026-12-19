@@ -9,7 +9,7 @@ pub fn draw_home_header<W: Write>(stdout: &mut W) -> io::Result<()> {
         cursor::MoveTo(0, 2) ,crossterm::style::Print("                                 @@@@      @@@@                                "),
         cursor::MoveTo(0, 3) ,crossterm::style::Print("                                @@@ @@    @@@@@@                               "),
         cursor::MoveTo(0, 4) ,crossterm::style::Print("                                @@@ @@@@@@@@ @@@                               "),
-        cursor::MoveTo(0, 5) ,crossterm::style::Print("     :  .   :  :  .      .  .   @@  CERBERUS  @@   .  :      .  .  .   .  .    "),
+        cursor::MoveTo(0, 5) ,crossterm::style::Print("     :  .   :  :  .      .  .   @@  CERBERUST  @@   .  :      .  .  .   .  .   "),
         cursor::MoveTo(0, 6) ,crossterm::style::Print("       .  :  :  :.  :  :  :: .: @@@@@@@@@@@@@@@@  :  :  :  .   .  :  :   .     "),
         style::SetForegroundColor(style::Color::White),
         cursor::MoveTo(0, 7) ,crossterm::style::Print("#------------------------------------------------------------------------------#"),
